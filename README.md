@@ -7,13 +7,14 @@
 主（jsDelivr CDN，国内可读）：
 
 ```
-https://cdn.jsdelivr.net/gh/hamugua/kpw3-legado-sources@main/sources.json
+https://cdn.jsdelivr.net/gh/hamugua/kpw3-legado-sources@main/sources-v2.json
 ```
 
 备（jsdmirror CDN，jsDelivr 抽风时用）：
 
 ```
-https://cdn.jsdmirror.com/gh/hamugua/kpw3-legado-sources@main/sources.json
+https://fastly.jsdelivr.net/gh/hamugua/kpw3-legado-sources@main/sources-v2.json
+备2：`https://cdn.jsdmirror.com/gh/hamugua/kpw3-legado-sources@main/sources-v2.json`
 ```
 
 ## 怎么填
@@ -23,7 +24,7 @@ https://cdn.jsdmirror.com/gh/hamugua/kpw3-legado-sources@main/sources.json
 
 ## 文件
 
-- `sources.json` —— **16 条书源**（全部启用，无停用条目）。
+- `sources.json` / `sources-v2.json` —— **16 条书源**（内容相同；老路径部分 CDN 边缘仍缓存旧 33 条，设备端统一用 v2）（全部启用，无停用条目）。
   2026-12-18 换血：从 5 个当天更新的公开池（wangjunnihao/legado-sources 有效版、tickmao/Novel、shidahuilang、josephgg、XIU2）合并 2689 条 → 去重、去掉规则依赖 JS/XPath 的源，得 837 个候选 → PC 实测「搜索→目录→正文」三关（《三体》《诡秘之主》《凡人修仙传》），只留三本书全通的 16 条。
   旧版 33 条里搜不出来的（篱笆文学、话本小说、阅友小说、三七小说、次元姬子、晋江文学、快书网、英文小说、双语小说）、正版但读不了的（红薯、轻菠萝包等）以及重复站群已全部删除。
 - `.github/workflows/update-sources.yml` —— 旧的手动触发入口（workflow_dispatch），保留无害。
